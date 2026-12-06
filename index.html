@@ -45,6 +45,9 @@
     };
   </script>
   <style>
+    /* =====================================================================
+       BASE & LAYOUT STYLES (VALID, SELF-CONTAINED CSS)
+       ===================================================================== */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -58,6 +61,11 @@
       background-color: #EEF2F6;
       color: #0F172A;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.dark-page {
+      background-color: #090D16;
+      color: #F8FAFC;
     }
 
     .tabular-nums {
@@ -74,12 +82,19 @@
         radial-gradient(at 85% 85%, rgba(5, 150, 105, 0.08) 0px, transparent 50%);
     }
 
+    body.dark-page {
+      background-image:
+        radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(16, 185, 129, 0.10) 0px, transparent 50%);
+    }
+
     .app-shell {
       width: 100%;
       max-width: 390px;
       height: 100dvh;
       max-height: 844px;
       background-color: #F8FAFC;
+      color: #0F172A;
       position: relative;
       display: flex;
       flex-direction: column;
@@ -89,12 +104,24 @@
       box-shadow:
         0 24px 60px -12px rgba(15, 23, 42, 0.16),
         0 4px 16px -2px rgba(15, 23, 42, 0.06);
-      transition: background-color 0.22s ease, border-color 0.22s ease;
+      transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .app-shell.dark {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      border-color: #1E293B;
+      box-shadow:
+        0 24px 60px -12px rgba(0, 0, 0, 0.65),
+        0 4px 16px -2px rgba(0, 0, 0, 0.45);
     }
 
     @media (max-width: 479px) {
       body {
         background: #F8FAFC;
+      }
+      body.dark-page {
+        background: #0F172A;
       }
       .app-shell {
         max-width: 100%;
@@ -159,6 +186,15 @@
       flex: 0 0 132px;
     }
 
+    /* Scrollbar suppression inside bottom sheets */
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
     /* Clean Numeric Inputs */
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
@@ -182,221 +218,138 @@
       animation: sheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* ===================================================================== */
-    /* DARK MODE THEME OVERRIDES (.dark on <html>)                           */
-    /* ===================================================================== */
-    html.dark,
-    html.dark body {
-      background-color: #070B14;
+    /* =====================================================================
+       EXPLICIT DARK MODE RULES SCOPED TO .app-shell.dark
+       ===================================================================== */
+    .app-shell.dark header,
+    .app-shell.dark nav#bottomNavBar,
+    .app-shell.dark footer {
+      background-color: rgba(15, 23, 42, 0.96);
+      border-color: #1E293B;
+    }
+
+    .app-shell.dark .bg-white {
+      background-color: #1E293B;
+      border-color: #334155;
+      color: #F8FAFC;
+    }
+
+    .app-shell.dark .bg-slate-50 {
+      background-color: #0F172A;
+      border-color: #334155;
+      color: #F8FAFC;
+    }
+
+    .app-shell.dark .bg-slate-100 {
+      background-color: #1E293B;
+      border-color: #334155;
+      color: #E2E8F0;
+    }
+
+    .app-shell.dark .bg-slate-200\/75 {
+      background-color: #1E293B;
+    }
+
+    .app-shell.dark .text-slate-900 {
+      color: #F8FAFC;
+    }
+
+    .app-shell.dark .text-slate-800 {
       color: #F1F5F9;
-      background-image:
-        radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
-        radial-gradient(at 85% 85%, rgba(5, 150, 105, 0.12) 0px, transparent 50%);
     }
 
-    html.dark .app-shell {
-      background-color: #0B1120;
-      border-color: rgba(30, 41, 59, 0.95);
-      box-shadow:
-        0 24px 60px -12px rgba(0, 0, 0, 0.65),
-        0 4px 16px -2px rgba(0, 0, 0, 0.45);
+    .app-shell.dark .text-slate-700 {
+      color: #E2E8F0;
     }
 
-    @media (max-width: 479px) {
-      html.dark body {
-        background: #0B1120;
-      }
+    .app-shell.dark .text-slate-600 {
+      color: #CBD5E1;
     }
 
-    /* Headers, Footers & Bottom Navigation */
-    html.dark header,
-    html.dark footer,
-    html.dark #bottomNavBar {
-      background-color: rgba(15, 23, 42, 0.94) !important;
-      border-color: rgba(30, 41, 59, 0.95) !important;
+    .app-shell.dark .text-slate-500 {
+      color: #94A3B8;
     }
 
-    /* White Cards & Elevated Containers */
-    html.dark .app-shell .bg-white {
-      background-color: #131C31 !important;
+    .app-shell.dark .text-slate-400 {
+      color: #64748B;
     }
 
-    html.dark .app-shell .bg-slate-50 {
-      background-color: #0F172A !important;
+    .app-shell.dark .border-slate-200,
+    .app-shell.dark .border-slate-200\/80,
+    .app-shell.dark .border-slate-200\/90,
+    .app-shell.dark .border-slate-300 {
+      border-color: #334155;
     }
 
-    html.dark .app-shell .bg-slate-100 {
-      background-color: #1E293B !important;
+    .app-shell.dark .border-slate-100 {
+      border-color: #1E293B;
     }
 
-    html.dark .app-shell .bg-slate-200\/75 {
-      background-color: #1E293B !important;
+    .app-shell.dark input,
+    .app-shell.dark select,
+    .app-shell.dark textarea {
+      background-color: #0F172A;
+      border-color: #334155;
+      color: #F8FAFC;
     }
 
-    html.dark .app-shell .bg-\[\#F8FAFC\] {
-      background-color: #0B1120 !important;
+    .app-shell.dark input::placeholder {
+      color: #64748B;
     }
 
-    /* Hero White Button & Brand/Emerald Soft Cards */
-    html.dark .app-shell .bg-gradient-to-br.from-brand-500 .bg-white {
-      background-color: #FFFFFF !important;
-      color: #1D4ED8 !important;
-    }
-    html.dark .app-shell .bg-gradient-to-br.from-brand-500 .bg-white:hover {
-      background-color: #EFF6FF !important;
-    }
-
-    html.dark .app-shell .bg-brand-50,
-    html.dark .app-shell .bg-brand-50\/80,
-    html.dark .app-shell .bg-brand-50\/20 {
-      background-color: rgba(37, 99, 235, 0.16) !important;
+    .app-shell.dark .bg-brand-50,
+    .app-shell.dark .bg-brand-50\/80,
+    .app-shell.dark .bg-brand-50\/40,
+    .app-shell.dark .bg-brand-50\/20 {
+      background-color: rgba(37, 99, 235, 0.16);
+      border-color: rgba(59, 130, 246, 0.35);
     }
 
-    html.dark .app-shell .bg-emerald-50,
-    html.dark .app-shell .bg-emerald-50\/90 {
-      background-color: rgba(16, 185, 129, 0.15) !important;
+    .app-shell.dark .text-brand-700,
+    .app-shell.dark .text-brand-900 {
+      color: #93C5FD;
     }
 
-    html.dark .app-shell .bg-rose-50,
-    html.dark .app-shell .bg-rose-50\/70 {
-      background-color: rgba(244, 63, 94, 0.15) !important;
+    .app-shell.dark .bg-emerald-50,
+    .app-shell.dark .bg-emerald-50\/90 {
+      background-color: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
-    /* Borders */
-    html.dark .app-shell .border-slate-100,
-    html.dark .app-shell .border-slate-200,
-    html.dark .app-shell .border-slate-200\/80,
-    html.dark .app-shell .border-slate-200\/90,
-    html.dark .app-shell .border-slate-300 {
-      border-color: #1E293B !important;
+    .app-shell.dark .text-emerald-700,
+    .app-shell.dark .text-emerald-900 {
+      color: #6EE7B7;
     }
 
-    html.dark .app-shell .border-brand-200,
-    html.dark .app-shell .border-brand-200\/80,
-    html.dark .app-shell .border-brand-300 {
-      border-color: rgba(59, 130, 246, 0.35) !important;
+    .app-shell.dark .bg-rose-50,
+    .app-shell.dark .bg-rose-50\/70 {
+      background-color: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.35);
     }
 
-    html.dark .app-shell .border-emerald-200,
-    html.dark .app-shell .border-emerald-200\/70,
-    html.dark .app-shell .border-emerald-200\/80 {
-      border-color: rgba(16, 185, 129, 0.32) !important;
+    .app-shell.dark .text-rose-600 {
+      color: #FDA4AF;
     }
 
-    html.dark .app-shell .border-rose-200,
-    html.dark .app-shell .border-rose-200\/80 {
-      border-color: rgba(244, 63, 94, 0.35) !important;
+    .app-shell.dark .plan-offer-card {
+      background-image: linear-gradient(to right, rgba(37, 99, 235, 0.16), #1E293B, rgba(16, 185, 129, 0.14));
+      border-color: rgba(59, 130, 246, 0.35);
     }
 
-    /* Typography Contrast */
-    html.dark .app-shell .text-slate-900,
-    html.dark .app-shell .text-slate-800 {
-      color: #F1F5F9 !important;
+    .app-shell.dark #bottomSheetOverlay > div {
+      background-color: #1E293B;
+      border-color: #334155;
+      color: #F8FAFC;
     }
 
-    html.dark .app-shell .text-slate-700 {
-      color: #CBD5E1 !important;
+    .app-shell.dark #bottomSheetOverlay .sheet-handle {
+      background-color: #475569;
     }
 
-    html.dark .app-shell .text-slate-600 {
-      color: #94A3B8 !important;
-    }
-
-    html.dark .app-shell .text-slate-500 {
-      color: #94A3B8 !important;
-    }
-
-    html.dark .app-shell .text-slate-400 {
-      color: #64748B !important;
-    }
-
-    html.dark .app-shell .text-brand-700,
-    html.dark .app-shell .text-brand-900 {
-      color: #60A5FA !important;
-    }
-
-    html.dark .app-shell .text-brand-600 {
-      color: #60A5FA !important;
-    }
-
-    html.dark .app-shell .text-emerald-700,
-    html.dark .app-shell .text-emerald-900 {
-      color: #34D399 !important;
-    }
-
-    html.dark .app-shell .text-rose-600 {
-      color: #FB7185 !important;
-    }
-
-    /* Keep white text on solid primary buttons & badges crisp */
-    html.dark .app-shell .bg-brand-600,
-    html.dark .app-shell .bg-brand-600 span {
-      color: #FFFFFF !important;
-    }
-
-    /* Inputs & Focus States in Dark Mode */
-    html.dark .app-shell input[type="text"],
-    html.dark .app-shell input[type="password"],
-    html.dark .app-shell input[type="number"] {
-      background-color: #0F172A !important;
-      border-color: #334155 !important;
-      color: #F8FAFC !important;
-    }
-
-    html.dark .app-shell input::placeholder {
-      color: #64748B !important;
-    }
-
-    html.dark .app-shell input:focus {
-      background-color: #131C31 !important;
-      border-color: #3B82F6 !important;
-    }
-
-    /* Hover States in Dark Mode */
-    html.dark .app-shell .hover\:bg-slate-50:hover,
-    html.dark .app-shell .hover\:bg-slate-100:hover {
-      background-color: #1E293B !important;
-    }
-
-    html.dark .app-shell .hover\:bg-brand-50:hover,
-    html.dark .app-shell .hover\:bg-brand-100:hover {
-      background-color: rgba(37, 99, 235, 0.25) !important;
-    }
-
-    html.dark .app-shell .hover\:bg-emerald-50\/60:hover {
-      background-color: rgba(16, 185, 129, 0.22) !important;
-    }
-
-    html.dark .app-shell .hover\:bg-rose-50:hover,
-    html.dark .app-shell .hover\:bg-rose-100:hover {
-      background-color: rgba(244, 63, 94, 0.24) !important;
-    }
-
-    /* Bottom Sheet & Toast in Dark Mode */
-    html.dark #bottomSheetOverlay {
-      background-color: rgba(2, 6, 23, 0.72) !important;
-    }
-
-    html.dark #bottomSheetOverlay .sheet-animate {
-      background-color: #131C31 !important;
-      border-color: #1E293B !important;
-    }
-
-    html.dark #bottomSheetOverlay .w-10.h-1 {
-      background-color: #334155 !important;
-    }
-
-    html.dark #toastContainer > div {
-      background-color: rgba(30, 41, 59, 0.96) !important;
-      border-color: rgba(71, 85, 105, 0.6) !important;
-    }
-
-    /* Theme Toggle Button Styling */
-    .theme-toggle-btn {
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .theme-toggle-btn:active {
-      transform: scale(0.92);
+    .app-shell.dark #toastContainer > div {
+      background-color: rgba(30, 41, 59, 0.96);
+      border-color: rgba(71, 85, 105, 0.7);
+      color: #F8FAFC;
     }
   </style>
 </head>
@@ -423,27 +376,17 @@
           <span class="w-2 h-2 rounded-full bg-brand-600"></span>
           <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-400">EasyCost PWA</span>
         </div>
+
         <div class="flex items-center gap-2">
           <button
             type="button"
             onclick="toggleDarkMode()"
             aria-label="Toggle dark mode"
             title="Toggle Dark Mode"
-            class="theme-toggle-btn w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+            class="w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-brand-600 flex items-center justify-center shadow-2xs transition-all cursor-pointer"
           >
-            <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg id="loginThemeIcon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <svg class="theme-icon-sun hidden w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
             </svg>
           </button>
           <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 border border-brand-200/80 px-2.5 py-0.5 rounded-full">
@@ -577,7 +520,7 @@
         <div class="mt-6 text-center">
           <div class="relative flex items-center justify-center mb-4">
             <div class="border-t border-slate-200 w-full"></div>
-            <span class="bg-[#F8FAFC] px-3 text-[11px] font-medium text-slate-400 whitespace-nowrap">Or continue with</span>
+            <span class="px-3 text-[11px] font-medium text-slate-400 whitespace-nowrap">Or continue with</span>
             <div class="border-t border-slate-200 w-full"></div>
           </div>
 
@@ -657,12 +600,12 @@
             onclick="toggleDarkMode()"
             aria-label="Toggle dark mode"
             title="Toggle Dark Mode"
-            class="theme-toggle-btn w-8 h-8 rounded-full bg-slate-100 hover:bg-brand-50 border border-slate-200/90 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+            class="w-7 h-7 rounded-full bg-slate-100 border border-slate-200/90 text-slate-600 hover:text-brand-600 flex items-center justify-center active:scale-95 transition-all cursor-pointer"
           >
-            <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
-            <svg class="theme-icon-sun hidden w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="theme-icon-sun hidden w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"/>
               <line x1="12" y1="1" x2="12" y2="3"/>
               <line x1="12" y1="21" x2="12" y2="23"/>
@@ -675,17 +618,23 @@
             </svg>
           </button>
 
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            PRO
-          </span>
+          <button
+            type="button"
+            id="homePlanBadgeBtn"
+            onclick="openPlanOffersSheet()"
+            aria-label="View plan options and offers"
+            title="Plan Options & Offers"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700 hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+          >
+            <span id="homePlanBadgeDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="homePlanBadgeText">PRO</span>
+          </button>
         </div>
       </header>
 
       <div class="scroll-area px-4 py-4 flex flex-col gap-5">
         <!-- Hero Royal-Blue Gradient Action Card -->
         <div class="rounded-3xl bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 p-5 text-white shadow-lg shadow-brand-600/20 relative overflow-hidden">
-          <!-- Subtle Decorative Rings -->
           <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10 pointer-events-none"></div>
           <div class="absolute -right-2 -bottom-10 w-24 h-24 rounded-full bg-white/5 pointer-events-none"></div>
 
@@ -745,9 +694,7 @@
           </div>
 
           <!-- Horizontal Snap Carousel of Visual Recipe Cards -->
-          <div id="homeRecentCarousel" class="h-scroll-snap">
-            <!-- Rendered by JS -->
-          </div>
+          <div id="homeRecentCarousel" class="h-scroll-snap"></div>
 
           <!-- Hidden Privacy State -->
           <div id="homeRecentHiddenState" class="hidden bg-white border border-dashed border-slate-300 rounded-2xl p-5 text-center">
@@ -807,7 +754,7 @@
             onclick="toggleDarkMode()"
             aria-label="Toggle dark mode"
             title="Toggle Dark Mode"
-            class="theme-toggle-btn w-9 h-9 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center active:scale-95 transition-all cursor-pointer"
           >
             <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -849,9 +796,16 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2 flex-wrap">
               <h2 class="text-base font-extrabold text-slate-900 truncate">Juan Dela Cruz</h2>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold italic bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-2xs">
+              <button
+                type="button"
+                id="profilePlanBadgeBtn"
+                onclick="openPlanOffersSheet()"
+                aria-label="Manage subscription plan"
+                title="Tap to view Plan Options & Offers"
+                class="px-2 py-0.5 rounded-full text-[11px] font-extrabold italic bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-2xs hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+              >
                 Pro
-              </span>
+              </button>
             </div>
             <p class="text-xs text-slate-500 mt-0.5 truncate">juandelacruz &bull; Culinary Entrepreneur</p>
             <p class="text-[11px] font-semibold text-brand-600 mt-1"><span id="profileSavedCount">3</span> Saved Costing Sheets</p>
@@ -880,12 +834,38 @@
         </div>
 
         <!-- Saved Recipes Stack / Grid -->
-        <div id="manageRecipeList" class="space-y-2.5 mb-5">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="manageRecipeList" class="space-y-2.5 mb-5"></div>
 
-        <!-- Log Out Button -->
+        <!-- Subscription Plans & Offers Card + Log Out Button -->
         <div class="mt-auto pt-2 flex flex-col items-center gap-3">
+          <button
+            type="button"
+            onclick="openPlanOffersSheet()"
+            class="plan-offer-card w-full p-3.5 rounded-2xl bg-gradient-to-r from-brand-50 via-white to-emerald-50/70 border border-brand-200/90 hover:border-brand-300 shadow-2xs active:scale-[0.99] transition-all flex items-center justify-between gap-3 text-left cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 flex items-center justify-center shadow-xs flex-shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-slate-900 truncate">Subscription Plans &amp; Offers</span>
+                  <span class="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[9px] font-extrabold uppercase tracking-wide flex-shrink-0">
+                    Save 20%
+                  </span>
+                </div>
+                <p id="profilePlanCardSubtitle" class="text-[11px] text-slate-500 truncate mt-0.5">
+                  Current: Pro Baker / Café (₱199/mo)
+                </p>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+
           <button
             type="button"
             onclick="handleLogout()"
@@ -931,39 +911,14 @@
           Easy<span class="text-brand-600">Cost</span>
         </span>
 
-        <div class="flex items-center gap-1.5">
-          <button
-            type="button"
-            onclick="toggleDarkMode()"
-            aria-label="Toggle dark mode"
-            title="Toggle Dark Mode"
-            class="theme-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
-          >
-            <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <svg class="theme-icon-sun hidden w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
-          </button>
-
-          <button
-            type="button"
-            onclick="navigateTo('summary')"
-            class="px-2.5 py-1 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-[11px] font-bold tabular-nums transition-colors cursor-pointer"
-            title="Jump to Summary"
-          >
-            Summary &bull; <span id="calcTopTotalBadge">₱100.00</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onclick="navigateTo('summary')"
+          class="px-2.5 py-1 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-[11px] font-bold tabular-nums transition-colors cursor-pointer"
+          title="Jump to Summary"
+        >
+          Summary &bull; <span id="calcTopTotalBadge">₱100.00</span>
+        </button>
       </header>
 
       <div id="calculatorScrollArea" class="scroll-area px-4 py-4 space-y-3.5">
@@ -988,9 +943,7 @@
         </div>
 
         <!-- Ingredient Cards List -->
-        <div id="calcIngredientsContainer" class="space-y-3">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="calcIngredientsContainer" class="space-y-3"></div>
 
         <!-- + Add More Full-Width Outlined Button -->
         <button
@@ -1047,34 +1000,9 @@
           Easy<span class="text-brand-600">Cost</span>
         </span>
 
-        <div class="flex items-center gap-1.5">
-          <button
-            type="button"
-            onclick="toggleDarkMode()"
-            aria-label="Toggle dark mode"
-            title="Toggle Dark Mode"
-            class="theme-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
-          >
-            <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <svg class="theme-icon-sun hidden w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
-          </button>
-
-          <span id="summaryHeaderRecipeName" class="max-w-[84px] truncate text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
-            Boiled egg
-          </span>
-        </div>
+        <span id="summaryHeaderRecipeName" class="max-w-[96px] truncate text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+          Boiled egg
+        </span>
       </header>
 
       <div class="scroll-area px-4 py-4 flex flex-col">
@@ -1211,7 +1139,7 @@
           <button
             type="button"
             onclick="navigateTo('calculator')"
-            class="w-full py-3 px-2.5 rounded-2xl bg-white hover:bg-brand-50 active:scale-[0.98] text-brand-700 border border-brand-200 font-bold text-xs shadow-2xs transition-all cursor-pointer"
+            class="w-full py-3 px-2.5 rounded-2xl bg-white hover:bg-brand-50 active:scale-[0.98] text-brand-700 border border-slate-200 font-bold text-xs shadow-2xs transition-all cursor-pointer"
           >
             + more ingredients
           </button>
@@ -1269,12 +1197,12 @@
     </nav>
 
     <!-- =================================================================== -->
-    <!-- NATIVE-STYLE BOTTOM SHEET MODAL (FORGOT PASSWORD / ABOUT)           -->
+    <!-- NATIVE-STYLE BOTTOM SHEET MODAL (PLANS / FORGOT PASSWORD / ABOUT)   -->
     <!-- =================================================================== -->
     <div id="bottomSheetOverlay" onclick="closeBottomSheet()" class="hidden absolute inset-0 bg-slate-900/45 backdrop-blur-[2px] z-40 flex items-end justify-center">
-      <div onclick="event.stopPropagation()" class="sheet-animate w-full bg-white rounded-t-3xl p-5 pb-7 shadow-2xl border-t border-slate-200">
-        <div class="w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4"></div>
-        <div id="bottomSheetBody"></div>
+      <div onclick="event.stopPropagation()" class="sheet-animate w-full bg-white rounded-t-3xl p-5 pb-7 shadow-2xl border-t border-slate-200 max-h-[88dvh] flex flex-col">
+        <div class="sheet-handle w-10 h-1 bg-slate-200 rounded-full mx-auto mb-4 flex-shrink-0"></div>
+        <div id="bottomSheetBody" class="overflow-y-auto no-scrollbar"></div>
       </div>
     </div>
 
@@ -1334,9 +1262,59 @@
       }
     ];
 
+    const PLAN_CATALOG = {
+      starter: {
+        id: 'starter',
+        name: 'Starter (Free)',
+        shortHeader: 'FREE',
+        profileLabel: 'Free',
+        monthlyPrice: 0,
+        yearlyPrice: 0,
+        tagline: 'Essential costing for home cooks',
+        features: [
+          'Up to 3 saved recipes',
+          'Gram-level costing calculator',
+          'Basic pricing summary'
+        ]
+      },
+      pro: {
+        id: 'pro',
+        name: 'Pro Baker / Café',
+        shortHeader: 'PRO',
+        profileLabel: 'Pro',
+        monthlyPrice: 199,
+        yearlyPrice: 1910,
+        popular: true,
+        tagline: 'Built for growing bakeries & cafés',
+        features: [
+          'Unlimited saved recipes',
+          '1-tap Excel (.xlsx) export',
+          'Overhead packaging & batch yield calculator',
+          'Recipe pinning & priority organization'
+        ]
+      },
+      business: {
+        id: 'business',
+        name: 'Business / Kitchen Plus',
+        shortHeader: 'BIZ',
+        profileLabel: 'Business',
+        monthlyPrice: 499,
+        yearlyPrice: 4790,
+        tagline: 'Full-scale multi-kitchen operations',
+        features: [
+          'Everything in Pro Baker / Café',
+          'Multi-batch scaling & yield presets',
+          'Priority cloud sync across devices',
+          'Custom branding on Excel exports'
+        ]
+      }
+    };
+
     let appState = {
       isLoggedIn: false,
       darkMode: false,
+      planTier: 'pro',
+      planBilling: 'monthly',
       currentScreen: 'login',
       authMode: 'login',
       recentVisible: true,
@@ -1351,28 +1329,30 @@
     };
 
     function applyDarkMode(enabled) {
-      const root = document.documentElement;
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-      if (enabled) {
-        root.classList.add('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#0F172A');
-      } else {
-        root.classList.remove('dark');
-        if (metaTheme) metaTheme.setAttribute('content', '#2563EB');
+      appState.darkMode = Boolean(enabled);
+      const shell = document.getElementById('appShell');
+      if (shell) {
+        shell.classList.toggle('dark', appState.darkMode);
       }
+      document.body.classList.toggle('dark-page', appState.darkMode);
 
       document.querySelectorAll('.theme-icon-moon').forEach(el => {
-        el.classList.toggle('hidden', enabled);
+        el.classList.toggle('hidden', appState.darkMode);
       });
       document.querySelectorAll('.theme-icon-sun').forEach(el => {
-        el.classList.toggle('hidden', !enabled);
+        el.classList.toggle('hidden', !appState.darkMode);
       });
+
+      const loginIcon = document.getElementById('loginThemeIcon');
+      if (loginIcon) {
+        loginIcon.innerHTML = appState.darkMode
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
     }
 
     function toggleDarkMode() {
-      appState.darkMode = !appState.darkMode;
-      applyDarkMode(appState.darkMode);
+      applyDarkMode(!appState.darkMode);
       persistState();
       showToast(appState.darkMode ? 'Dark mode enabled' : 'Light mode enabled', 'info');
     }
@@ -1392,6 +1372,7 @@
         console.warn('Could not load saved state:', e);
       }
       applyDarkMode(Boolean(appState.darkMode));
+      syncPlanBadgesUI();
     }
 
     function persistState() {
@@ -1399,6 +1380,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           isLoggedIn: appState.isLoggedIn,
           darkMode: appState.darkMode,
+          planTier: appState.planTier,
+          planBilling: appState.planBilling,
           recentVisible: appState.recentVisible,
           activeRecipeId: appState.activeRecipeId,
           recipeName: appState.recipeName,
@@ -1411,6 +1394,186 @@
       } catch (e) {
         console.warn('Could not persist state:', e);
       }
+    }
+
+    // =========================================================================
+    // PLAN OPTIONS & OFFERS LOGIC
+    // =========================================================================
+    function syncPlanBadgesUI() {
+      const currentPlan = PLAN_CATALOG[appState.planTier] || PLAN_CATALOG.pro;
+
+      const homeBtn = document.getElementById('homePlanBadgeBtn');
+      const homeDot = document.getElementById('homePlanBadgeDot');
+      const homeText = document.getElementById('homePlanBadgeText');
+
+      if (homeBtn && homeDot && homeText) {
+        homeText.textContent = currentPlan.shortHeader;
+        if (currentPlan.id === 'starter') {
+          homeBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-[10px] font-bold text-slate-700 hover:opacity-90 active:scale-95 transition-all cursor-pointer';
+          homeDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+        } else if (currentPlan.id === 'business') {
+          homeBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 border border-brand-200/80 text-[10px] font-bold text-brand-700 hover:opacity-90 active:scale-95 transition-all cursor-pointer';
+          homeDot.className = 'w-1.5 h-1.5 rounded-full bg-brand-600';
+        } else {
+          homeBtn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700 hover:opacity-90 active:scale-95 transition-all cursor-pointer';
+          homeDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+        }
+      }
+
+      const profileBadge = document.getElementById('profilePlanBadgeBtn');
+      const profileSubtitle = document.getElementById('profilePlanCardSubtitle');
+
+      if (profileBadge) {
+        profileBadge.textContent = currentPlan.profileLabel;
+        if (currentPlan.id === 'starter') {
+          profileBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold italic bg-slate-200 text-slate-800 shadow-2xs hover:brightness-95 active:scale-95 transition-all cursor-pointer';
+        } else if (currentPlan.id === 'business') {
+          profileBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold italic bg-gradient-to-r from-brand-500 to-indigo-600 text-white shadow-2xs hover:brightness-105 active:scale-95 transition-all cursor-pointer';
+        } else {
+          profileBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-extrabold italic bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-2xs hover:brightness-105 active:scale-95 transition-all cursor-pointer';
+        }
+      }
+
+      if (profileSubtitle) {
+        const billingNote = currentPlan.monthlyPrice === 0
+          ? 'Free Forever'
+          : (appState.planBilling === 'yearly'
+              ? `₱${currentPlan.yearlyPrice.toLocaleString()}/yr`
+              : `₱${currentPlan.monthlyPrice}/mo`);
+        profileSubtitle.textContent = `Current: ${currentPlan.name} (${billingNote})`;
+      }
+    }
+
+    function setPlanBillingCycle(cycle) {
+      appState.planBilling = cycle === 'yearly' ? 'yearly' : 'monthly';
+      persistState();
+      openPlanOffersSheet();
+    }
+
+    function selectPlanTier(tierId) {
+      if (!PLAN_CATALOG[tierId]) return;
+      appState.planTier = tierId;
+      persistState();
+      syncPlanBadgesUI();
+      closeBottomSheet();
+      const chosen = PLAN_CATALOG[tierId];
+      if (tierId === 'starter') {
+        showToast('Switched to Starter (Free) plan', 'info');
+      } else {
+        const promoText = appState.planBilling === 'yearly' ? '20% Annual Offer Applied!' : '14-Day Free Trial Activated!';
+        showToast(`${chosen.name} active — ${promoText}`);
+      }
+    }
+
+    function openPlanOffersSheet() {
+      const isYearly = appState.planBilling === 'yearly';
+
+      const cardsHtml = Object.values(PLAN_CATALOG).map(plan => {
+        const isCurrent = appState.planTier === plan.id;
+        const priceDisplay = plan.monthlyPrice === 0
+          ? '₱0'
+          : (isYearly ? `₱${plan.yearlyPrice.toLocaleString()}` : `₱${plan.monthlyPrice}`);
+        const periodDisplay = plan.monthlyPrice === 0
+          ? '/mo'
+          : (isYearly ? '/yr' : '/mo');
+        const equivNote = (plan.monthlyPrice > 0 && isYearly)
+          ? `<span class="text-[10px] font-semibold text-emerald-600 block">₱${Math.round(plan.yearlyPrice / 12)}/mo billed yearly</span>`
+          : '';
+
+        return `
+          <div class="rounded-2xl p-3.5 border ${isCurrent ? 'border-brand-600 bg-brand-50/40' : (plan.popular ? 'border-amber-300 bg-white' : 'border-slate-200 bg-white')} transition-all relative">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h4 class="text-xs font-extrabold text-slate-900">${plan.name}</h4>
+                  ${plan.popular ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-extrabold uppercase tracking-wide">Most Popular</span>' : ''}
+                  ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-brand-600 text-white text-[9px] font-bold uppercase">Active</span>' : ''}
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5">${plan.tagline}</p>
+              </div>
+              <div class="text-right tabular-nums flex-shrink-0">
+                <span class="font-display text-lg font-extrabold text-slate-900">${priceDisplay}</span><span class="text-[10px] font-semibold text-slate-500">${periodDisplay}</span>
+                ${equivNote}
+              </div>
+            </div>
+
+            <ul class="space-y-1 mb-3">
+              ${plan.features.map(feat => `
+                <li class="flex items-center gap-1.5 text-[11px] text-slate-600">
+                  <svg class="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>${feat}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <button
+              type="button"
+              onclick="selectPlanTier('${plan.id}')"
+              class="w-full py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                isCurrent
+                  ? 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/70'
+                  : (plan.id === 'starter'
+                      ? 'bg-white text-slate-800 border border-slate-200 hover:bg-slate-50'
+                      : 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20')
+              }"
+            >
+              ${isCurrent ? 'Current Plan' : (plan.id === 'starter' ? 'Switch to Free' : (isYearly ? 'Claim 20% Off Annual' : 'Start 14-Day Free Trial'))}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      openBottomSheet(`
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h3 class="font-display text-base font-extrabold text-slate-900">Plan Options &amp; Offers</h3>
+            <p class="text-[11px] text-slate-500">Upgrade your kitchen costing toolkit anytime</p>
+          </div>
+          <button
+            type="button"
+            onclick="closeBottomSheet()"
+            aria-label="Close plan options"
+            class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-brand-600 to-emerald-600 p-3 text-white mb-3.5 shadow-sm">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-white/20 text-[9px] font-extrabold uppercase tracking-wider">Launch Promo</span>
+            <span class="text-xs font-extrabold">14-Day Free Pro Trial or 20% Off Annual</span>
+          </div>
+          <p class="text-[11px] text-white/90 mt-1">Lock in introductory Philippine Peso (₱) pricing for your bakery or café.</p>
+        </div>
+
+        <div class="bg-slate-200/75 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-3.5">
+          <button
+            type="button"
+            onclick="setPlanBillingCycle('monthly')"
+            class="py-2 rounded-xl text-xs transition-all cursor-pointer ${!isYearly ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-semibold text-slate-500 hover:text-slate-800'}"
+          >
+            Monthly
+          </button>
+          <button
+            type="button"
+            onclick="setPlanBillingCycle('yearly')"
+            class="py-2 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ${isYearly ? 'font-bold bg-white text-slate-900 shadow-sm' : 'font-semibold text-slate-500 hover:text-slate-800'}"
+          >
+            <span>Yearly</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-extrabold">Save 20%</span>
+          </button>
+        </div>
+
+        <div class="space-y-2.5 pb-1">
+          ${cardsHtml}
+        </div>
+      `);
     }
 
     // =========================================================================
@@ -1503,7 +1666,6 @@
       const target = document.getElementById(`screen-${screen}`);
       if (target) target.classList.add('active');
 
-      // Show/Hide Bottom Navigation Bar on logged-in views
       const navBar = document.getElementById('bottomNavBar');
       if (screen === 'login') {
         navBar.classList.add('hidden');
@@ -1511,7 +1673,6 @@
         navBar.classList.remove('hidden');
       }
 
-      // Highlight active bottom tab
       const activeTabKey = (screen === 'summary') ? 'calculator' : screen;
       document.querySelectorAll('.bottom-tab').forEach(btn => {
         const isCurrent = btn.getAttribute('data-tab') === activeTabKey;
@@ -1527,7 +1688,6 @@
         }
       });
 
-      // Refresh screen data
       if (screen === 'home') renderHomeDashboard();
       if (screen === 'profile') renderProfileScreen();
       if (screen === 'calculator') renderCalculatorScreen();
@@ -1641,6 +1801,7 @@
     }
 
     function renderHomeDashboard() {
+      syncPlanBadgesUI();
       const count = appState.savedRecipes.length;
       document.getElementById('homeRecipeCount').textContent = count;
 
@@ -1760,6 +1921,7 @@
     }
 
     function renderProfileScreen() {
+      syncPlanBadgesUI();
       document.getElementById('profileSavedCount').textContent = appState.savedRecipes.length;
       const list = document.getElementById('manageRecipeList');
 
@@ -1785,7 +1947,6 @@
             </div>
 
             <div class="flex items-center gap-1">
-              <!-- Pin / Unpin Thumbtack Toggle -->
               <button
                 type="button"
                 onclick="togglePinRecipe(event, '${recipe.id}')"
@@ -1935,7 +2096,6 @@
         const { pricePerGram, cost } = computeIngredientLine(item);
         return `
           <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs space-y-2.5">
-            <!-- Ingredients -->
             <div class="grid grid-cols-12 items-center gap-2">
               <label class="col-span-4 text-xs font-semibold text-slate-700">Ingredients</label>
               <div class="col-span-8">
@@ -1949,7 +2109,6 @@
               </div>
             </div>
 
-            <!-- Price(Php) -->
             <div class="grid grid-cols-12 items-center gap-2">
               <label class="col-span-4 text-xs font-semibold text-slate-700">Price(Php)</label>
               <div class="col-span-8 relative">
@@ -1965,7 +2124,6 @@
               </div>
             </div>
 
-            <!-- Grams -->
             <div class="grid grid-cols-12 items-center gap-2">
               <label class="col-span-4 text-xs font-semibold text-slate-700">Grams</label>
               <div class="col-span-8">
@@ -1980,13 +2138,11 @@
               </div>
             </div>
 
-            <!-- Price/Grams -->
             <div class="flex items-center justify-between py-1.5 px-1 border-y border-slate-100">
               <span class="text-xs font-semibold text-slate-500">Price/Grams</span>
               <span id="calc-ppg-${item.id}" class="text-xs font-bold font-mono text-slate-700 tabular-nums">${pricePerGram.toFixed(4)}</span>
             </div>
 
-            <!-- Need in recipe: -->
             <div class="grid grid-cols-12 items-center gap-2">
               <label class="col-span-4 text-xs font-semibold text-slate-700 leading-tight">Need in recipe:</label>
               <div class="col-span-8">
@@ -2001,13 +2157,11 @@
               </div>
             </div>
 
-            <!-- Cost(Php) -->
             <div class="flex items-center justify-between pt-0.5 px-1">
               <span class="text-xs font-bold text-slate-800">Cost(Php)</span>
               <span id="calc-cost-${item.id}" class="text-sm font-extrabold text-emerald-700 tabular-nums">₱${cost.toFixed(2)}</span>
             </div>
 
-            <!-- Subtle Red-Tinted Delete Button -->
             <div class="pt-1 flex justify-center">
               <button
                 type="button"
@@ -2049,7 +2203,7 @@
       appState.batchYield = batchYield;
       persistState();
 
-      const { suggestedTotal, effectiveYield, perPiece, netProfit } = computeRecipePricing(
+      const { suggestedTotal, perPiece, netProfit } = computeRecipePricing(
         rawCost,
         overheadPct,
         markupPct,
@@ -2113,7 +2267,6 @@
         appState.batchYield
       );
 
-      // Clean spreadsheet table without putting the recipe title inside the sheet body
       const worksheetRows = [
         ['Ingredient', 'Pack Price (PHP)', 'Pack Grams', 'Price/Grams', 'Need in Recipe (g)', 'Cost (PHP)'],
         ...appState.ingredients.map(item => {
@@ -2153,7 +2306,6 @@
           XLSX.writeFile(wb, `${safeFileName}.xlsx`);
           showToast(`Downloaded ${safeFileName}.xlsx`);
         } else {
-          // Graceful CSV fallback if offline without SheetJS cached
           const csv = worksheetRows.map(r => r.join(',')).join('\n');
           const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob);
