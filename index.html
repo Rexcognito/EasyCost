@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -88,6 +89,7 @@
       box-shadow:
         0 24px 60px -12px rgba(15, 23, 42, 0.16),
         0 4px 16px -2px rgba(15, 23, 42, 0.06);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
     @media (max-width: 479px) {
@@ -179,6 +181,223 @@
     .sheet-animate {
       animation: sheetSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    /* ===================================================================== */
+    /* DARK MODE THEME OVERRIDES (.dark on <html>)                           */
+    /* ===================================================================== */
+    html.dark,
+    html.dark body {
+      background-color: #070B14;
+      color: #F1F5F9;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.14) 0px, transparent 50%),
+        radial-gradient(at 85% 85%, rgba(5, 150, 105, 0.12) 0px, transparent 50%);
+    }
+
+    html.dark .app-shell {
+      background-color: #0B1120;
+      border-color: rgba(30, 41, 59, 0.95);
+      box-shadow:
+        0 24px 60px -12px rgba(0, 0, 0, 0.65),
+        0 4px 16px -2px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 479px) {
+      html.dark body {
+        background: #0B1120;
+      }
+    }
+
+    /* Headers, Footers & Bottom Navigation */
+    html.dark header,
+    html.dark footer,
+    html.dark #bottomNavBar {
+      background-color: rgba(15, 23, 42, 0.94) !important;
+      border-color: rgba(30, 41, 59, 0.95) !important;
+    }
+
+    /* White Cards & Elevated Containers */
+    html.dark .app-shell .bg-white {
+      background-color: #131C31 !important;
+    }
+
+    html.dark .app-shell .bg-slate-50 {
+      background-color: #0F172A !important;
+    }
+
+    html.dark .app-shell .bg-slate-100 {
+      background-color: #1E293B !important;
+    }
+
+    html.dark .app-shell .bg-slate-200\/75 {
+      background-color: #1E293B !important;
+    }
+
+    html.dark .app-shell .bg-\[\#F8FAFC\] {
+      background-color: #0B1120 !important;
+    }
+
+    /* Hero White Button & Brand/Emerald Soft Cards */
+    html.dark .app-shell .bg-gradient-to-br.from-brand-500 .bg-white {
+      background-color: #FFFFFF !important;
+      color: #1D4ED8 !important;
+    }
+    html.dark .app-shell .bg-gradient-to-br.from-brand-500 .bg-white:hover {
+      background-color: #EFF6FF !important;
+    }
+
+    html.dark .app-shell .bg-brand-50,
+    html.dark .app-shell .bg-brand-50\/80,
+    html.dark .app-shell .bg-brand-50\/20 {
+      background-color: rgba(37, 99, 235, 0.16) !important;
+    }
+
+    html.dark .app-shell .bg-emerald-50,
+    html.dark .app-shell .bg-emerald-50\/90 {
+      background-color: rgba(16, 185, 129, 0.15) !important;
+    }
+
+    html.dark .app-shell .bg-rose-50,
+    html.dark .app-shell .bg-rose-50\/70 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+    }
+
+    /* Borders */
+    html.dark .app-shell .border-slate-100,
+    html.dark .app-shell .border-slate-200,
+    html.dark .app-shell .border-slate-200\/80,
+    html.dark .app-shell .border-slate-200\/90,
+    html.dark .app-shell .border-slate-300 {
+      border-color: #1E293B !important;
+    }
+
+    html.dark .app-shell .border-brand-200,
+    html.dark .app-shell .border-brand-200\/80,
+    html.dark .app-shell .border-brand-300 {
+      border-color: rgba(59, 130, 246, 0.35) !important;
+    }
+
+    html.dark .app-shell .border-emerald-200,
+    html.dark .app-shell .border-emerald-200\/70,
+    html.dark .app-shell .border-emerald-200\/80 {
+      border-color: rgba(16, 185, 129, 0.32) !important;
+    }
+
+    html.dark .app-shell .border-rose-200,
+    html.dark .app-shell .border-rose-200\/80 {
+      border-color: rgba(244, 63, 94, 0.35) !important;
+    }
+
+    /* Typography Contrast */
+    html.dark .app-shell .text-slate-900,
+    html.dark .app-shell .text-slate-800 {
+      color: #F1F5F9 !important;
+    }
+
+    html.dark .app-shell .text-slate-700 {
+      color: #CBD5E1 !important;
+    }
+
+    html.dark .app-shell .text-slate-600 {
+      color: #94A3B8 !important;
+    }
+
+    html.dark .app-shell .text-slate-500 {
+      color: #94A3B8 !important;
+    }
+
+    html.dark .app-shell .text-slate-400 {
+      color: #64748B !important;
+    }
+
+    html.dark .app-shell .text-brand-700,
+    html.dark .app-shell .text-brand-900 {
+      color: #60A5FA !important;
+    }
+
+    html.dark .app-shell .text-brand-600 {
+      color: #60A5FA !important;
+    }
+
+    html.dark .app-shell .text-emerald-700,
+    html.dark .app-shell .text-emerald-900 {
+      color: #34D399 !important;
+    }
+
+    html.dark .app-shell .text-rose-600 {
+      color: #FB7185 !important;
+    }
+
+    /* Keep white text on solid primary buttons & badges crisp */
+    html.dark .app-shell .bg-brand-600,
+    html.dark .app-shell .bg-brand-600 span {
+      color: #FFFFFF !important;
+    }
+
+    /* Inputs & Focus States in Dark Mode */
+    html.dark .app-shell input[type="text"],
+    html.dark .app-shell input[type="password"],
+    html.dark .app-shell input[type="number"] {
+      background-color: #0F172A !important;
+      border-color: #334155 !important;
+      color: #F8FAFC !important;
+    }
+
+    html.dark .app-shell input::placeholder {
+      color: #64748B !important;
+    }
+
+    html.dark .app-shell input:focus {
+      background-color: #131C31 !important;
+      border-color: #3B82F6 !important;
+    }
+
+    /* Hover States in Dark Mode */
+    html.dark .app-shell .hover\:bg-slate-50:hover,
+    html.dark .app-shell .hover\:bg-slate-100:hover {
+      background-color: #1E293B !important;
+    }
+
+    html.dark .app-shell .hover\:bg-brand-50:hover,
+    html.dark .app-shell .hover\:bg-brand-100:hover {
+      background-color: rgba(37, 99, 235, 0.25) !important;
+    }
+
+    html.dark .app-shell .hover\:bg-emerald-50\/60:hover {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+
+    html.dark .app-shell .hover\:bg-rose-50:hover,
+    html.dark .app-shell .hover\:bg-rose-100:hover {
+      background-color: rgba(244, 63, 94, 0.24) !important;
+    }
+
+    /* Bottom Sheet & Toast in Dark Mode */
+    html.dark #bottomSheetOverlay {
+      background-color: rgba(2, 6, 23, 0.72) !important;
+    }
+
+    html.dark #bottomSheetOverlay .sheet-animate {
+      background-color: #131C31 !important;
+      border-color: #1E293B !important;
+    }
+
+    html.dark #bottomSheetOverlay .w-10.h-1 {
+      background-color: #334155 !important;
+    }
+
+    html.dark #toastContainer > div {
+      background-color: rgba(30, 41, 59, 0.96) !important;
+      border-color: rgba(71, 85, 105, 0.6) !important;
+    }
+
+    /* Theme Toggle Button Styling */
+    .theme-toggle-btn {
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle-btn:active {
+      transform: scale(0.92);
+    }
   </style>
 </head>
 <body>
@@ -204,9 +423,33 @@
           <span class="w-2 h-2 rounded-full bg-brand-600"></span>
           <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-400">EasyCost PWA</span>
         </div>
-        <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 border border-brand-200/80 px-2.5 py-0.5 rounded-full">
-          v2.5
-        </span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Toggle dark mode"
+            title="Toggle Dark Mode"
+            class="theme-toggle-btn w-7 h-7 rounded-full bg-white border border-slate-200 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+          >
+            <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun hidden w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+          <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 border border-brand-200/80 px-2.5 py-0.5 rounded-full">
+            v2.5
+          </span>
+        </div>
       </header>
 
       <div class="scroll-area px-6 py-4 flex flex-col justify-center">
@@ -408,10 +651,35 @@
           Easy<span class="text-brand-600">Cost</span>
         </span>
 
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-          PRO
-        </span>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Toggle dark mode"
+            title="Toggle Dark Mode"
+            class="theme-toggle-btn w-8 h-8 rounded-full bg-slate-100 hover:bg-brand-50 border border-slate-200/90 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+          >
+            <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun hidden w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            PRO
+          </span>
+        </div>
       </header>
 
       <div class="scroll-area px-4 py-4 flex flex-col gap-5">
@@ -533,18 +801,43 @@
           Easy<span class="text-brand-600">Cost</span>
         </span>
 
-        <button
-          type="button"
-          onclick="startBlankRecipe()"
-          aria-label="New Recipe"
-          class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 hover:bg-brand-100 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
-          title="New Recipe"
-        >
-          <svg class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
-            <line x1="12" y1="5" x2="12" y2="19"/>
-            <line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Toggle dark mode"
+            title="Toggle Dark Mode"
+            class="theme-toggle-btn w-9 h-9 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+          >
+            <svg class="theme-icon-moon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun hidden w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="startBlankRecipe()"
+            aria-label="New Recipe"
+            class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 hover:bg-brand-100 active:scale-95 flex items-center justify-center transition-all cursor-pointer"
+            title="New Recipe"
+          >
+            <svg class="w-4 h-4 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+        </div>
       </header>
 
       <div class="scroll-area px-4 py-4 flex flex-col">
@@ -638,14 +931,39 @@
           Easy<span class="text-brand-600">Cost</span>
         </span>
 
-        <button
-          type="button"
-          onclick="navigateTo('summary')"
-          class="px-2.5 py-1 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-[11px] font-bold tabular-nums transition-colors cursor-pointer"
-          title="Jump to Summary"
-        >
-          Summary &bull; <span id="calcTopTotalBadge">₱100.00</span>
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Toggle dark mode"
+            title="Toggle Dark Mode"
+            class="theme-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+          >
+            <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun hidden w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('summary')"
+            class="px-2.5 py-1 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-[11px] font-bold tabular-nums transition-colors cursor-pointer"
+            title="Jump to Summary"
+          >
+            Summary &bull; <span id="calcTopTotalBadge">₱100.00</span>
+          </button>
+        </div>
       </header>
 
       <div id="calculatorScrollArea" class="scroll-area px-4 py-4 space-y-3.5">
@@ -729,9 +1047,34 @@
           Easy<span class="text-brand-600">Cost</span>
         </span>
 
-        <span id="summaryHeaderRecipeName" class="max-w-[96px] truncate text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
-          Boiled egg
-        </span>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="toggleDarkMode()"
+            aria-label="Toggle dark mode"
+            title="Toggle Dark Mode"
+            class="theme-toggle-btn w-8 h-8 rounded-xl bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-600 flex items-center justify-center cursor-pointer"
+          >
+            <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun hidden w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+
+          <span id="summaryHeaderRecipeName" class="max-w-[84px] truncate text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+            Boiled egg
+          </span>
+        </div>
       </header>
 
       <div class="scroll-area px-4 py-4 flex flex-col">
@@ -993,6 +1336,7 @@
 
     let appState = {
       isLoggedIn: false,
+      darkMode: false,
       currentScreen: 'login',
       authMode: 'login',
       recentVisible: true,
@@ -1005,6 +1349,33 @@
       batchYield: 0,
       savedRecipes: JSON.parse(JSON.stringify(SEED_RECIPES))
     };
+
+    function applyDarkMode(enabled) {
+      const root = document.documentElement;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      if (enabled) {
+        root.classList.add('dark');
+        if (metaTheme) metaTheme.setAttribute('content', '#0F172A');
+      } else {
+        root.classList.remove('dark');
+        if (metaTheme) metaTheme.setAttribute('content', '#2563EB');
+      }
+
+      document.querySelectorAll('.theme-icon-moon').forEach(el => {
+        el.classList.toggle('hidden', enabled);
+      });
+      document.querySelectorAll('.theme-icon-sun').forEach(el => {
+        el.classList.toggle('hidden', !enabled);
+      });
+    }
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      applyDarkMode(appState.darkMode);
+      persistState();
+      showToast(appState.darkMode ? 'Dark mode enabled' : 'Light mode enabled', 'info');
+    }
 
     function loadPersistedState() {
       try {
@@ -1020,12 +1391,14 @@
       } catch (e) {
         console.warn('Could not load saved state:', e);
       }
+      applyDarkMode(Boolean(appState.darkMode));
     }
 
     function persistState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           isLoggedIn: appState.isLoggedIn,
+          darkMode: appState.darkMode,
           recentVisible: appState.recentVisible,
           activeRecipeId: appState.activeRecipeId,
           recipeName: appState.recipeName,
